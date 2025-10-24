@@ -1,0 +1,5 @@
+# File Naming Engine Requirements
+# No external dependencies required - uses only Python standard library
+
+# For development and testing:
+# Python 3.9 or higher recommended
