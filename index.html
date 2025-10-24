@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filename Standardization Engine v2.0</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Filename Standardization Engine v2.0</h1>
+            <p class="subtitle">Drop your documents to generate standardized filenames</p>
+        </header>
+
+        <div class="main-content">
+            <div id="dropZone" class="drop-zone">
+                <div class="drop-zone-content">
+                    <svg class="upload-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                    </svg>
+                    <h2>Drag & Drop Documents Here</h2>
+                    <p>or click to browse</p>
+                    <p class="supported-formats">Supported: PDF, DOCX, DOC, TXT</p>
+                    <input type="file" id="fileInput" accept=".pdf,.docx,.doc,.txt" multiple hidden>
+                </div>
+            </div>
+
+            <div id="results" class="results-section" style="display: none;">
+                <h2>Standardized Filenames</h2>
+                <div id="resultsList" class="results-list"></div>
+            </div>
+
+            <div id="loading" class="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>Analyzing document...</p>
+            </div>
+        </div>
+
+        <div class="info-panel">
+            <h3>Format Specification</h3>
+            <code>YYYY.MM.DD_DEPT_TYPE_description[_v#].ext</code>
+
+            <div class="info-section">
+                <h4>Department Codes</h4>
+                <div class="tags">
+                    <span class="tag">BD</span>
+                    <span class="tag">OPS</span>
+                    <span class="tag">FIN</span>
+                    <span class="tag">LEGAL</span>
+                    <span class="tag">TECH</span>
+                    <span class="tag">PROC</span>
+                    <span class="tag">HR</span>
+                    <span class="tag">ADMIN</span>
+                    <span class="tag">MKT</span>
+                    <span class="tag">QA</span>
+                    <span class="tag">SAFE</span>
+                    <span class="tag">IT</span>
+                    <span class="tag">RD</span>
+                    <span class="tag">EXEC</span>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h4>Document Types</h4>
+                <div class="tags">
+                    <span class="tag">CON</span>
+                    <span class="tag">SPEC</span>
+                    <span class="tag">DOC</span>
+                    <span class="tag">REP</span>
+                    <span class="tag">INV</span>
+                    <span class="tag">PROP</span>
+                    <span class="tag">PRES</span>
+                    <span class="tag">PLAN</span>
+                    <span class="tag">CERT</span>
+                    <span class="tag">CORR</span>
+                    <span class="tag">FORM</span>
+                    <span class="tag">TECH</span>
+                    <span class="tag">POLICY</span>
+                    <span class="tag">MANUAL</span>
+                    <span class="tag">MEMO</span>
+                    <span class="tag">SUMM</span>
+                    <span class="tag">EMAIL</span>
+                    <span class="tag">QUOTE</span>
+                    <span class="tag">PO</span>
+                    <span class="tag">NDA</span>
+                    <span class="tag">MOU</span>
+                    <span class="tag">AMEND</span>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h4>Date Priority</h4>
+                <ol>
+                    <li>Transaction date</li>
+                    <li>Signing date</li>
+                    <li>Document date</li>
+                    <li>Creation date</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
